@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F7FA">
+
+    <title>Dashboard | TaskMate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- JavaScript -->
+    <script src="js/theme.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- ==============================
+             SIDEBAR
+        =============================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="home.html">
+                <span class="brand-mark">T</span>
+                <span>Task<span class="brand-accent">Mate</span></span>
+            </a>
+
+            <div class="workspace-label">WORKSPACE</div>
+
+            <nav class="side-nav" aria-label="Main navigation">
+
+                <a href="#overview" class="nav-item active" data-view="overview">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#assignments" class="nav-item" data-view="assignments">
+                    <span class="nav-icon">▤</span>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="#groups" class="nav-item" data-view="groups">
+                    <span class="nav-icon">♧</span>
+                    <span>Groups</span>
+                </a>
+
+                <a href="#taskboard" class="nav-item" data-view="taskboard">
+                    <span class="nav-icon">▥</span>
+                    <span>Task Board</span>
+                </a>
+
+                <a href="#calendar" class="nav-item" data-view="calendar">
+                    <span class="nav-icon">▦</span>
+                    <span>Calendar</span>
+                </a>
+
+                <a href="#contributions" class="nav-item" data-view="contributions">
+                    <span class="nav-icon">◎</span>
+                    <span>Contributions</span>
+                </a>
+
+                <a href="#focus" class="nav-item" data-view="focus">
+                    <span class="nav-icon">◷</span>
+                    <span>Focus Timer</span>
+                </a>
+
+                <a href="#files" class="nav-item" data-view="files">
+                    <span class="nav-icon">▱</span>
+                    <span>File Vault</span>
+                </a>
+
+                <a href="#notifications" class="nav-item" data-view="notifications">
+                    <span class="nav-icon">♧</span>
+                    <span>Notifications</span>
+                    <span class="nav-badge" id="notificationBadge">0</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#profile" class="nav-item" data-view="profile">
+                    <span class="nav-icon">◎</span>
+                    <span>My Profile</span>
+                </a>
+
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✦</span>
+                    <strong>Small steps matter.</strong>
+                    <p>Keep showing up for your goals.</p>
+                </div>
+
+                <button type="button" class="nav-item logout-button" id="logoutButton">
+                    <span class="nav-icon">↪</span>
+                    <span>Log out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==============================
+             MAIN CONTENT
+        =============================== -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dash-header">
+
+                <button type="button" class="mobile-menu" id="mobileMenu"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+
+                <div class="header-greeting">
+                    <span class="eyebrow" id="currentDate">YOUR STUDY WORKSPACE</span>
+                    <h1 id="welcomeTitle">Good morning!</h1>
+                </div>
+
+                <div class="dash-header-actions">
+
+                    <label class="global-search">
+                        <span>⌕</span>
+                        <input type="search" id="globalSearch"
+                            placeholder="Search your workspace..."
+                            aria-label="Search your workspace">
+                    </label>
+
+                    <button type="button" class="theme-toggle"
+                        data-theme-toggle aria-label="Change theme">
+                        <span class="theme-icon">☾</span>
+                        <span class="theme-label">Dark mode</span>
+                    </button>
+
+                    <button type="button" class="notification-button"
+                        data-goto="notifications" aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot" id="headerNotificationDot"></span>
+                    </button>
+
+                    <button type="button" class="profile-chip" id="profileChip"
+                        data-goto="profile">
+                        <span class="profile-avatar" id="profileInitial">S</span>
+                        <span id="profileDisplayName">Student</span>
+                    </button>
+
+                </div>
+            </header>
+
+
+            <!-- ==============================
+                 1. OVERVIEW
+            =============================== -->
+            <section class="view-section active" id="view-overview">
+
+                <div class="welcome-banner">
+                    <div class="welcome-banner-content">
+                        <span class="eyebrow">YOUR STUDY SPACE</span>
+                        <h2>Make today count.</h2>
+                        <p>Keep your priorities clear and take one task at a time.</p>
+
+                        <button type="button" class="banner-button" data-open-add>
+                            ＋ Add an assignment
+                        </button>
+                    </div>
+
+                    <div class="banner-art" aria-hidden="true">
+                        <span class="banner-star">✦</span>
+                        <div class="banner-orbit"></div>
+                        <div class="banner-folder">▱</div>
+                    </div>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stat-grid">
+
+                    <article class="stat-card">
+                        <span class="stat-icon lavender">▤</span>
+                        <small>Total assignments</small>
+                        <strong id="statTotal">0</strong>
+                        <span>In your workspace</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon mint">◷</span>
+                        <small>In progress</small>
+                        <strong id="statProgress">0</strong>
+                        <span>Currently working on</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon sky">✓</span>
+                        <small>Completed</small>
+                        <strong id="statDone">0</strong>
+                        <span>Tasks finished</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon peach">⌛</span>
+                        <small>Upcoming</small>
+                        <strong id="statDue">0</strong>
+                        <span>Not completed yet</span>
+                    </article>
+
+                </div>
+
+
+                <!-- OVERVIEW CONTENT -->
+                <div class="dash-columns">
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent assignments</h3>
+                                <p>Your latest academic tasks</p>
+                            </div>
+
+                            <button type="button" class="link-button"
+                                data-goto="assignments">
+                                View all →
+                            </button>
+                        </div>
+
+                        <div id="recentAssignments" class="assignment-list">
+                            <p class="empty-state">Your assignments will appear here.</p>
+                        </div>
+                    </section>
+
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick progress</h3>
+                                <p>Your overall completion</p>
+                            </div>
+                        </div>
+
+                        <div class="completion-wrap">
+                            <div class="completion-ring" id="completionRing">
+                                <div>
+                                    <strong id="completionPercent">0%</strong>
+                                    <small>completed</small>
+                                </div>
+                            </div>
+
+                            <p id="completionCaption">
+                                Add your first assignment to get started.
+                            </p>
+                        </div>
+
+                        <div class="mini-legend">
+                            <span><i class="legend-blue"></i> Completed</span>
+                            <span><i class="legend-grey"></i> Remaining</span>
+                        </div>
+                    </section>
+
+                </div>
+
+
+                <!-- EXTRA OVERVIEW WIDGETS -->
+                <div class="dash-columns">
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Upcoming deadlines</h3>
+                                <p>Assignments you should prepare for</p>
+                            </div>
+
+                            <button type="button" class="link-button"
+                                data-goto="calendar">
+                                View calendar →
+                            </button>
+                        </div>
+
+                        <div id="upcomingDeadlines" class="assignment-list">
+                            <p class="empty-state">No upcoming deadlines yet.</p>
+                        </div>
+                    </section>
+
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Focus summary</h3>
+                                <p>Your study sessions</p>
+                            </div>
+
+                            <button type="button" class="link-button"
+                                data-goto="focus">
+                                Open timer →
+                            </button>
+                        </div>
+
+                        <div class="focus-summary">
+                            <strong id="focusTodayMinutes">0 min</strong>
+                            <span>Focused today</span>
+                            <p id="focusSessionCount">0 focus sessions completed</p>
+                        </div>
+                    </section>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 2. ASSIGNMENTS
+            =============================== -->
+            <section class="view-section" id="view-assignments">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">STAY ON TOP OF YOUR WORK</span>
+                        <h2>Assignments</h2>
+                        <p>Organize your tasks and keep every deadline visible.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" data-open-add>
+                        ＋ Add assignment
+                    </button>
+                </div>
+
+
+                <div class="filter-row">
+
+                    <input type="search" id="assignmentSearch"
+                        placeholder="Search assignments..."
+                        aria-label="Search assignments">
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All statuses</option>
+                        <option value="To do">To do</option>
+                        <option value="In progress">In progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter" aria-label="Filter by priority">
+                        <option value="all">All priorities</option>
+                        <option value="High">High priority</option>
+                        <option value="Medium">Medium priority</option>
+                        <option value="Low">Low priority</option>
+                    </select>
+
+                </div>
+
+                <div class="assignment-cards" id="allAssignments">
+                    <p class="empty-state">No assignments found.</p>
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 3. GROUPS
+            =============================== -->
+            <section class="view-section" id="view-groups">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">BETTER WORK, TOGETHER</span>
+                        <h2>Group workspace</h2>
+                        <p>Organize group information and responsibilities.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="addGroupButton">
+                        ＋ Create group
+                    </button>
+                </div>
+
+
+                <div class="group-join-panel panel">
+                    <div>
+                        <h3>Join an existing group</h3>
+                        <p>Enter a group code shared by your group leader.</p>
+                    </div>
+
+                    <form id="joinGroupForm" class="join-group-form">
+                        <input type="text" id="groupJoinCode"
+                            placeholder="Enter group code"
+                            maxlength="20" required>
+                        <button type="submit" class="btn btn-primary">
+                            Join group
+                        </button>
+                    </form>
+                </div>
+
+
+                <div class="section-subheading">
+                    <h3>My groups</h3>
+                    <span id="groupCount">0 groups</span>
+                </div>
+
+                <div id="groupCards" class="group-grid">
+                    <p class="empty-state">You have not created or joined any groups yet.</p>
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 4. TASK BOARD
+            =============================== -->
+            <section class="view-section" id="view-taskboard">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">PLAN. ASSIGN. COMPLETE.</span>
+                        <h2>Task Board</h2>
+                        <p>Break group assignments into smaller responsibilities.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="addBoardTaskButton">
+                        ＋ Add task
+                    </button>
+                </div>
+
+
+                <div class="board-toolbar">
+                    <label>
+                        <span>Group</span>
+                        <select id="boardGroupFilter">
+                            <option value="all">All groups</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Assignment</span>
+                        <select id="boardAssignmentFilter">
+                            <option value="all">All assignments</option>
+                        </select>
+                    </label>
+                </div>
+
+
+                <div class="kanban-board" id="kanbanBoard">
+
+                    <div class="kanban-column" data-status="To do">
+                        <div class="kanban-heading">
+                            <h3>To do</h3>
+                            <span id="todoTaskCount">0</span>
+                        </div>
+
+                        <div class="kanban-list" id="todoTaskList">
+                            <p class="empty-state">No tasks yet.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="kanban-column" data-status="In progress">
+                        <div class="kanban-heading">
+                            <h3>In progress</h3>
+                            <span id="progressTaskCount">0</span>
+                        </div>
+
+                        <div class="kanban-list" id="progressTaskList">
+                            <p class="empty-state">No tasks yet.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="kanban-column" data-status="Completed">
+                        <div class="kanban-heading">
+                            <h3>Completed</h3>
+                            <span id="completedTaskCount">0</span>
+                        </div>
+
+                        <div class="kanban-list" id="completedTaskList">
+                            <p class="empty-state">No completed tasks yet.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 5. CALENDAR
+            =============================== -->
+            <section class="view-section" id="view-calendar">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">PLAN AHEAD</span>
+                        <h2>Deadline calendar</h2>
+                        <p>View your assignment deadlines and important dates.</p>
+                    </div>
+                </div>
+
+
+                <div class="panel calendar-panel">
+
+                    <div class="calendar-top">
+                        <button type="button" id="prevMonth"
+                            aria-label="Previous month">←</button>
+
+                        <h3 id="calendarMonth">Month Year</h3>
+
+                        <button type="button" id="nextMonth"
+                            aria-label="Next month">→</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                    <div class="calendar-events" id="calendarEvents">
+                        <p>Select a date to view deadlines.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 6. CONTRIBUTIONS
+            =============================== -->
+            <section class="view-section" id="view-contributions">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">MAKE TEAMWORK VISIBLE</span>
+                        <h2>Contribution tracker</h2>
+                        <p>Track task ownership and completed group work.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary"
+                        id="addContributionButton">
+                        ＋ Add contribution
+                    </button>
+                </div>
+
+
+                <div class="contribution-summary stat-grid">
+
+                    <article class="stat-card">
+                        <small>Total contributions</small>
+                        <strong id="totalContributions">0</strong>
+                        <span>Recorded activities</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <small>Completed tasks</small>
+                        <strong id="completedContributions">0</strong>
+                        <span>Finished contributions</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <small>Pending tasks</small>
+                        <strong id="pendingContributions">0</strong>
+                        <span>Work in progress</span>
+                    </article>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Contribution records</h3>
+                            <p>Review each member's recorded work.</p>
+                        </div>
+
+                        <select id="contributionGroupFilter"
+                            aria-label="Filter contributions by group">
+                            <option value="all">All groups</option>
+                        </select>
+                    </div>
+
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Task / contribution</th>
+                                    <th>Group</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="contributionRows">
+                                <tr>
+                                    <td colspan="6">No contribution records yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 7. FOCUS TIMER
+            =============================== -->
+            <section class="view-section" id="view-focus">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">FOCUS ON WHAT MATTERS</span>
+                        <h2>Focus Timer</h2>
+                        <p>Build a consistent study routine with focused sessions.</p>
+                    </div>
+                </div>
+
+
+                <div class="focus-layout">
+
+                    <section class="panel focus-timer-panel">
+
+                        <div class="focus-mode-tabs">
+                            <button type="button" class="focus-mode active"
+                                data-focus-mode="focus">Focus</button>
+
+                            <button type="button" class="focus-mode"
+                                data-focus-mode="short">Short break</button>
+
+                            <button type="button" class="focus-mode"
+                                data-focus-mode="long">Long break</button>
+                        </div>
+
+
+                        <div class="timer-display">
+                            <div class="timer-circle" id="timerCircle">
+                                <div>
+                                    <strong id="timerDisplay">25:00</strong>
+                                    <span id="timerModeLabel">Focus session</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="timer-controls">
+                            <button type="button" class="btn btn-primary"
+                                id="startTimerButton">Start</button>
+
+                            <button type="button" class="btn btn-outline"
+                                id="resetTimerButton">Reset</button>
+                        </div>
+
+
+                        <div class="timer-settings">
+                            <label>
+                                Focus duration (minutes)
+                                <input type="number" id="focusDuration"
+                                    min="1" max="120" value="25">
+                            </label>
+
+                            <label>
+                                Short break (minutes)
+                                <input type="number" id="shortBreakDuration"
+                                    min="1" max="60" value="5">
+                            </label>
+
+                            <label>
+                                Long break (minutes)
+                                <input type="number" id="longBreakDuration"
+                                    min="1" max="60" value="15">
+                            </label>
+                        </div>
+
+
+                        <label class="focus-assignment-select">
+                            Link to assignment
+                            <select id="focusAssignment">
+                                <option value="">No assignment selected</option>
+                            </select>
+                        </label>
+
+                    </section>
+
+
+                    <section class="panel focus-stat-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Your focus activity</h3>
+                                <p>Keep track of your study progress.</p>
+                            </div>
+                        </div>
+
+                        <div class="focus-stat-item">
+                            <span>Today's focus time</span>
+                            <strong id="focusTodayTotal">0 min</strong>
+                        </div>
+
+                        <div class="focus-stat-item">
+                            <span>Sessions completed</span>
+                            <strong id="focusTodaySessions">0</strong>
+                        </div>
+
+                        <div class="focus-stat-item">
+                            <span>This week's focus time</span>
+                            <strong id="focusWeeklyTotal">0 min</strong>
+                        </div>
+
+                        <div class="section-subheading">
+                            <h3>Recent sessions</h3>
+                        </div>
+
+                        <div id="focusHistory" class="focus-history">
+                            <p class="empty-state">Your completed sessions will appear here.</p>
+                        </div>
+                    </section>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 8. FILE VAULT
+            =============================== -->
+            <section class="view-section" id="view-files">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">KEEP EVERYTHING ORGANIZED</span>
+                        <h2>File Vault</h2>
+                        <p>Keep useful study documents in one place.</p>
+                    </div>
+                </div>
+
+
+                <section class="panel file-upload-panel">
+
+                    <div class="file-upload-content">
+                        <div class="file-upload-icon">▱</div>
+                        <h3>Upload your study files</h3>
+                        <p>Select a file from your device to add it to your vault.</p>
+
+                        <label for="fileInput" class="btn btn-primary">
+                            Choose file
+                        </label>
+
+                        <input type="file" id="fileInput" hidden>
+
+                        <small>Files are stored locally in this browser prototype.</small>
+                    </div>
+
+                </section>
+
+
+                <div class="section-subheading">
+                    <h3>My files</h3>
+                    <span id="fileCount">0 files</span>
+                </div>
+
+
+                <div class="file-list" id="fileList">
+                    <p class="empty-state">No files uploaded yet.</p>
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 9. NOTIFICATIONS
+            =============================== -->
+            <section class="view-section" id="view-notifications">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">STAY INFORMED</span>
+                        <h2>Notifications</h2>
+                        <p>Keep track of your reminders and workspace activities.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-outline"
+                        id="markAllReadButton">
+                        Mark all as read
+                    </button>
+                </div>
+
+
+                <div class="panel notification-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent activity</h3>
+                            <p>Your latest reminders and updates.</p>
+                        </div>
+                    </div>
+
+                    <div id="notificationList" class="notification-list">
+                        <p class="empty-state">You are all caught up.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                 10. PROFILE
+            =============================== -->
+            <section class="view-section" id="view-profile">
+
+                <div class="view-heading">
+                    <div>
+                        <span class="eyebrow">YOUR ACCOUNT</span>
+                        <h2>My Profile</h2>
+                        <p>Manage your personal and student information.</p>
+                    </div>
+                </div>
+
+
+                <div class="profile-layout">
+
+                    <section class="panel profile-card">
+
+                        <div class="profile-avatar-large" id="profileLargeInitial">
+                            S
+                        </div>
+
+                        <h3 id="profileNameHeading">Student</h3>
+                        <p id="profileEmailDisplay">student@example.com</p>
+
+                        <span class="profile-role">TaskMate Student</span>
+
+                    </section>
+
+
+                    <section class="panel profile-form-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Personal information</h3>
+                                <p>Update your account details.</p>
+                            </div>
+                        </div>
+
+
+                        <form id="profileForm">
+
+                            <label for="profileName">Full name</label>
+                            <input type="text" id="profileName"
+                                maxlength="80" required>
+
+                            <label for="profileStudentId">Student ID</label>
+                            <input type="text" id="profileStudentId"
+                                maxlength="30">
+
+                            <label for="profileEmail">Email address</label>
+                            <input type="email" id="profileEmail" disabled>
+
+                            <div class="modal-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    Save changes
+                                </button>
+                            </div>
+
+                            <p id="profileMessage" class="form-message"
+                                role="status"></p>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==============================
+         ASSIGNMENT MODAL
+    =============================== -->
+    <div class="modal-backdrop" id="modalBackdrop">
+
+        <section class="modal-card" role="dialog"
+            aria-modal="true" aria-labelledby="modalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="eyebrow">TASKMATE WORKSPACE</span>
+                    <h3 id="modalTitle">Add assignment</h3>
+                </div>
+
+                <button type="button" id="closeModal"
+                    class="icon-button" aria-label="Close">×</button>
+            </div>
+
+
+            <form id="assignmentForm">
+
+                <input type="hidden" id="editAssignmentId">
+
+                <label for="assignmentTitle">Assignment title</label>
+                <input type="text" id="assignmentTitle"
+                    placeholder="e.g. Literature review"
+                    maxlength="80" required>
+
+                <label for="assignmentSubject">Subject / course</label>
+                <input type="text" id="assignmentSubject"
+                    placeholder="e.g. Information Management"
+                    maxlength="60" required>
+
+
+                <div class="modal-form-row">
+
+                    <div>
+                        <label for="assignmentDue">Due date</label>
+                        <input type="date" id="assignmentDue" required>
+                    </div>
+
+                    <div>
+                        <label for="assignmentStatus">Status</label>
+                        <select id="assignmentStatus">
+                            <option value="To do">To do</option>
+                            <option value="In progress">In progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <label for="assignmentPriority">Priority</label>
+                <select id="assignmentPriority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                </select>
+
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline"
+                        id="cancelModal">Cancel</button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save assignment
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- ==============================
+         GENERAL MODAL
+         Used for groups, board tasks and contributions
+    =============================== -->
+    <div class="modal-backdrop" id="generalModalBackdrop">
+
+        <section class="modal-card" role="dialog"
+            aria-modal="true" aria-labelledby="generalModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="eyebrow">TASKMATE WORKSPACE</span>
+                    <h3 id="generalModalTitle">Add new item</h3>
+                </div>
+
+                <button type="button" id="closeGeneralModal"
+                    class="icon-button" aria-label="Close">×</button>
+            </div>
+
+            <form id="generalForm">
+                <div id="generalFormFields"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline"
+                        id="cancelGeneralModal">Cancel</button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- ==============================
+         TOAST MESSAGE
+    =============================== -->
+    <div class="toast" id="toast" role="status"
+        aria-live="polite"></div>
+
+
+</body>
+</html>
