@@ -30,13 +30,13 @@
       const user = { id: Date.now().toString(), name, studentId, email, password, createdAt: new Date().toISOString() };
       users.push(user); saveUsers(users); setCurrent(user);
       message("registerMessage", "Account created successfully. Opening your dashboard...", true);
-      setTimeout(() => { window.location.href = "index.html"; }, 650);
+      setTimeout(() => { window.location.href = "dashboard.html"; }, 650);
     });
     const loginForm = document.getElementById("loginForm");
     const login = (email, password) => {
       const user = getUsers().find(item => item.email === email.toLowerCase() && item.password === password);
       if (!user) return message("loginMessage", "Email or password is incorrect. Please try again.");
-      setCurrent(user); window.location.href = "index.html";
+      setCurrent(user); window.location.href = "dashboard.html";
     };
     if (loginForm) loginForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -53,7 +53,7 @@
         user = { id: "demo", name: "Demo Student", studentId: "DEMO001", email: "demo@taskmate.test", password: "taskmate123" };
         users.push(user); saveUsers(users);
       }
-      setCurrent(user); window.location.href = "index.html";
+      setCurrent(user); window.location.href = "dashboard.html";
     });
   });
 })();
