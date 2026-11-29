@@ -1,0 +1,334 @@
+
+/* =========================================
+   TASKMATE - REGISTER PAGE STYLESHEET
+   File: css/register.css
+========================================= */
+
+
+/* REGISTER LAYOUT */
+.register-page {
+    grid-template-columns: 0.95fr 1.05fr;
+}
+
+
+/* REGISTER LEFT SIDE */
+.register-page .auth-side {
+    padding-top: 40px;
+    padding-bottom: 35px;
+}
+
+
+.register-page .auth-side-content {
+    max-width: 510px;
+
+    margin: 35px auto;
+}
+
+
+.register-page .auth-side-content h1 {
+    font-size: clamp(30px, 3.5vw, 42px);
+}
+
+
+.register-page .auth-side-content > p {
+    font-size: 13px;
+}
+
+
+/* REGISTER BENEFITS */
+.register-benefits {
+    display: grid;
+    gap: 13px;
+
+    margin-top: 25px;
+}
+
+
+.register-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #edf5ff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.register-benefits span {
+    width: 23px;
+    height: 23px;
+
+    display: grid;
+    place-items: center;
+
+    color: #2e6bc1;
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* REGISTER FOLDER AREA */
+.register-folder-area {
+    min-height: 185px;
+
+    display: grid;
+    place-items: center;
+
+    margin-top: 15px;
+}
+
+
+.register-folder {
+    position: relative;
+
+    width: 210px;
+    height: 145px;
+
+    transform: rotate(-5deg);
+    filter: drop-shadow(0 15px 18px rgba(0,0,0,0.14));
+}
+
+
+.register-folder-tab {
+    position: absolute;
+
+    top: 0;
+    left: 20px;
+
+    width: 80px;
+    height: 30px;
+
+    background: #a7cbff;
+    border-radius: 9px 9px 0 0;
+}
+
+
+.register-paper {
+    position: absolute;
+    z-index: 1;
+
+    top: 5px;
+    left: 48px;
+
+    width: 125px;
+    height: 105px;
+
+    padding: 20px 17px;
+
+    background: #ffffff;
+    border-radius: 8px;
+
+    transform: rotate(8deg);
+}
+
+
+.register-paper-line {
+    width: 100%;
+    height: 5px;
+
+    margin-bottom: 10px;
+
+    background: #d8e5f6;
+    border-radius: 10px;
+}
+
+
+.register-paper-line.short {
+    width: 60%;
+}
+
+
+.register-paper-check {
+    width: 22px;
+    height: 22px;
+
+    display: grid;
+    place-items: center;
+
+    margin-top: 7px;
+
+    color: #ffffff;
+    background: #53b48f;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.register-folder-front {
+    position: absolute;
+    z-index: 2;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: #ffffff;
+
+    background: linear-gradient(145deg, #8bb8f5, #4e88dc);
+
+    border-radius: 12px 12px 18px 18px;
+}
+
+
+.register-folder-front span {
+    font-size: 32px;
+}
+
+
+.register-folder-front strong {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+}
+
+
+/* REGISTER RIGHT SIDE */
+.register-page .auth-form-side {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+
+.register-form {
+    max-width: 460px;
+}
+
+
+.register-form .auth-back {
+    margin-bottom: 25px;
+}
+
+
+.register-form h2 {
+    font-size: 30px;
+}
+
+
+.register-form > p {
+    margin-bottom: 25px;
+}
+
+
+/* REGISTER FORM */
+#registerForm {
+    width: 100%;
+}
+
+
+#registerForm .field {
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+
+#registerForm .field input {
+    padding: 11px 14px;
+    font-size: 13px;
+}
+
+
+#registerForm .field-hint {
+    font-size: 10px;
+}
+
+
+/* TERMS AND CONDITIONS */
+.terms-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 18px 0;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+.terms-option input {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    accent-color: var(--primary);
+}
+
+
+/* REGISTER BUTTON */
+#registerForm .btn {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 8px;
+}
+
+
+/* REGISTER ACCOUNT SWITCH */
+.register-form .auth-switch {
+    margin-top: 22px;
+}
+
+
+/* REGISTER RESPONSIVE */
+@media (max-width: 850px) {
+
+    .register-page {
+        grid-template-columns: 1fr;
+    }
+
+    .register-page .auth-side {
+        padding: 30px 7%;
+    }
+
+    .register-page .auth-side-content {
+        margin: 45px auto;
+        text-align: center;
+    }
+
+    .register-benefits {
+        width: fit-content;
+        margin: 25px auto;
+        text-align: left;
+    }
+
+    .register-folder-area {
+        min-height: 150px;
+    }
+
+    .register-page .auth-form-side {
+        padding: 45px 8%;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .register-page .auth-side-content h1 {
+        font-size: 28px;
+    }
+
+    .register-page .auth-form-side {
+        padding: 35px 7%;
+    }
+
+    .register-form h2 {
+        font-size: 26px;
+    }
+
+}

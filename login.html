@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | TaskMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/theme.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-visual"><a class="brand brand-light" href="home.html"><span
+                    class="brand-mark">T</span><span>Task<span class="brand-accent">Mate</span></span></a>
+            <div class="visual-copy"><span class="eyebrow">WELCOME BACK</span>
+                <h1>Your next<br>great work<br><span>starts here.</span></h1>
+                <p>Pick up where you left off. Your study space is ready.</p>
+                <div class="visual-illustration">
+                    <div class="illus-card">
+                        <div class="illus-card-head"><b>My study plan</b><span>•••</span></div>
+                        <div class="illus-row"><i>✓</i><span>Review lecture notes</span></div>
+                        <div class="illus-row"><i>✓</i><span>Prepare group outline</span></div>
+                        <div class="illus-row pending"><i></i><span>Finish assignment draft</span></div>
+                        <div class="illus-bar"><span></span></div>
+                    </div>
+                    <div class="illus-spark">✦</div>
+                </div>
+            </div><small class="visual-foot">A little progress every day adds up.</small>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-panel-top"><a class="back-link" href="home.html">← Back to home</a><button
+                    class="theme-toggle" data-theme-toggle aria-label="Change theme"><span
+                        class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button></div>
+            <div class="auth-form-wrap"><span class="eyebrow">YOUR WORKSPACE AWAITS</span>
+                <h2>Welcome back</h2>
+                <p class="form-intro">Log in to continue managing your assignments.</p>
+                <form id="loginForm" novalidate><label for="loginEmail">Email address</label><input id="loginEmail"
+                        name="email" type="email" placeholder="name@student.edu.my" autocomplete="email" required><label
+                        for="loginPassword">Password</label><input id="loginPassword" name="password" type="password"
+                        placeholder="Enter your password" autocomplete="current-password" required>
+                    <div id="loginMessage" class="form-message" role="status" aria-live="polite"></div><button
+                        class="btn btn-primary btn-full" type="submit">Log in to TaskMate <span>→</span></button>
+                </form>
+                <div class="demo-hint"><b>Trying the prototype?</b><span>Create an account first, or use the demo
+                        account below.</span><button type="button" id="demoLogin" class="demo-button">Use demo
+                        account</button></div>
+                <p class="auth-switch">New to TaskMate? <a href="register.html">Create an account</a></p>
+            </div><small class="panel-foot">Your study space, all in one place.</small>
+        </section>
+    </main>
+</body>
+
+</html>

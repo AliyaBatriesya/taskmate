@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account | TaskMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/theme.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-visual"><a class="brand brand-light" href="home.html"><span
+                    class="brand-mark">T</span><span>Task<span class="brand-accent">Mate</span></span></a>
+            <div class="visual-copy"><span class="eyebrow">A BETTER STUDY ROUTINE</span>
+                <h1>Make your<br>study goals<br><span>happen.</span></h1>
+                <p>One organized space for assignments, teamwork and the little wins along the way.</p>
+                <div class="register-benefits">
+                    <div><i>✓</i><span>Keep every assignment in view</span></div>
+                    <div><i>✓</i><span>Stay on top of upcoming deadlines</span></div>
+                    <div><i>✓</i><span>Make group responsibilities clearer</span></div>
+                </div>
+                <div class="folder-illustration">
+                    <div class="folder-back"></div>
+                    <div class="folder-paper"><b>MY TASKS</b><span></span><span></span><span></span><i>✓</i></div>
+                    <div class="folder-front"><span>📁</span><b>My study space</b><small>Ready when you are</small>
+                    </div>
+                    <div class="folder-star">✦</div>
+                </div>
+            </div><small class="visual-foot">Plan with purpose. Progress with confidence.</small>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-panel-top"><a class="back-link" href="home.html">← Back to home</a><button
+                    class="theme-toggle" data-theme-toggle aria-label="Change theme"><span
+                        class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button></div>
+            <div class="auth-form-wrap register-wrap"><span class="eyebrow">LET'S GET YOU SET UP</span>
+                <h2>Create your account</h2>
+                <p class="form-intro">A few details and your TaskMate workspace is ready.</p>
+                <form id="registerForm" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field full"><label for="registerName">Full name</label><input id="registerName"
+                                name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
+                        <div class="form-field"><label for="registerStudentId">Student ID</label><input
+                                id="registerStudentId" name="studentId" type="text" placeholder="e.g. 2024123456"
+                                required></div>
+                        <div class="form-field"><label for="registerEmail">Email address</label><input
+                                id="registerEmail" name="email" type="email" placeholder="name@student.edu.my"
+                                autocomplete="email" required></div>
+                        <div class="form-field"><label for="registerPassword">Password</label><input
+                                id="registerPassword" name="password" type="password"
+                                placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+                        </div>
+                        <div class="form-field"><label for="confirmPassword">Confirm password</label><input
+                                id="confirmPassword" name="confirmPassword" type="password"
+                                placeholder="Re-enter password" autocomplete="new-password" required></div>
+                    </div><label class="terms-check"><input id="agreeTerms" type="checkbox" required><span>I agree to
+                            use TaskMate responsibly for my academic work.</span></label>
+                    <div id="registerMessage" class="form-message" role="status" aria-live="polite"></div><button
+                        class="btn btn-primary btn-full" type="submit">Create my account <span>→</span></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+            </div><small class="panel-foot">Simple tools for a more organized semester.</small>
+        </section>
+    </main>
+</body>
+
+</html>
